@@ -99,4 +99,3 @@ Mientras la PS5 tenga el proxy activado, todo su tráfico depende de este script
 
 * Gemini
 * cdGRom83
-* Claude
