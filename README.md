@@ -16,16 +16,16 @@ La redirección de `manuals.playstation.net` y la devolución de los puertos loc
 
 ## Requisitos
 
-- Python 3 (sin dependencias externas).
+- Python 3.6 (sin dependencias externas).
 - Tu PC y la PS5 conectadas a la misma red local (Wi-Fi o cable).
 
 ## Uso
 
-Necesitas Python 3 en tu PC, y que la PC y la PS5 estén en la misma red. Antes de empezar, guarda `proxy_ps5.py` en una carpeta llamada `PS5` en el Escritorio.
+Antes de empezar, guarda `proxy_ps5.py` en una carpeta en tu disco C:\ de tu preferencia.
 
 ### 1. Busca la IP de tu PC
 
-Presiona `Windows + R`, escribe `cmd`, presiona Enter y ejecuta:
+Abre una terminal presiona `Windows + R`, escribe `cmd`, presiona Enter y ejecuta:
 
 ```
 ipconfig
@@ -94,12 +94,9 @@ Mientras la PS5 tenga el proxy activado, todo su tráfico depende de este script
 * **Confía en `TARGET_IP`:** es un servidor externo; verifica que sea la dirección que quieres usar antes de ejecutarlo.
 * **La lista de bloqueo no es definitiva:** puede no cubrir todos los dominios de actualización o telemetría de Sony, y el filtro `.pup` solo actúa sobre HTTP (no sobre HTTPS).
 
-## Notas de uso responsable
-
-Proyecto creado con fines educativos, de aprendizaje en redes y pruebas controladas en entorno local.
 
 ## Créditos
 
 * Gemini
-* Daniel (`cdGRom83`)
+* cdGRom83
 * Claude
