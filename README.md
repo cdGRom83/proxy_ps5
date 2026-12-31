@@ -77,32 +77,6 @@ En Linux: usa `hostname -I` para ver la IP y `python3 proxy_ps5.py` para iniciar
 
 Mientras la PS5 tenga el proxy activado, todo su tráfico depende de este script; si lo cierras, la consola perderá salida a internet hasta que lo vuelvas a ejecutar o desactives el proxy en la configuración de red.
 
-## Cómo decide
-
-Las reglas se evalúan en este orden:
-
-1. **`manuals.playstation.net` y sus subdominios** se redirigen a `TARGET_IP` conservando el puerto original (HTTP y HTTPS).
-2. **Los dominios de `BLOCKED_SUFFIXES` y sus subdominios** reciben `403 Forbidden` (HTTP y HTTPS).
-3. **Las peticiones HTTP cuya ruta (`u.path`) termina en `.pup`** (actualizaciones del sistema) reciben `403 Forbidden`, sin importar mayúsculas ni parámetros `?`, aunque el dominio no esté en `BLOCKED_SUFFIXES`.
-4. **Las peticiones HTTP a `localhost`, `127.0.0.1` o `::1`:** si van a los puertos `8084`, `8888`, `9021`, `10101` o `18183`, se devuelven a la IP de la PS5; en cualquier otro puerto reciben `403 Forbidden`.
-5. **Todo lo demás se permite** (en HTTPS abre un túnel TCP con `200 Connection Established`; en HTTP elimina cabeceras `Proxy-*` y `Connection:` previas y añade `Connection: close`).
-
-Las reglas **3 y 4 solo aplican a HTTP**. En HTTPS (`CONNECT`), el proxy únicamente ve el dominio y el puerto antes de abrir el túnel cifrado, por lo que no puede leer la ruta ni detectar archivos `.pup`.
-
-## Configuración
-
-Se edita al inicio del script:
-
-| Variable | Valor | Función |
-| :--- | :--- | :--- |
-| `LISTEN_HOST` | `0.0.0.0` | Interfaz donde escucha (IPv4) |
-| `LISTEN_PORT` | `8080` | Puerto TCP del proxy |
-| `TARGET_HOST` | `manuals.playstation.net` | Dominio que se redirige |
-| `TARGET_IP` | `151.80.59.238` | Servidor de destino |
-| `LOOPBACK` | `127.0.0.1`, `localhost`, `::1` | Direcciones de la propia máquina |
-| `PS5_PORTS` | `8084`, `8888`, `9021`, `10101`, `18183` | Puertos locales devueltos a la PS5 |
-| `BLOCKED_SUFFIXES` | ver el script | Sufijos de dominio bloqueados |
-
 ## Mensajes en la terminal
 
 | Etiqueta | Significado |
