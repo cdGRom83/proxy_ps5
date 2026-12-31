@@ -4,7 +4,7 @@ Redirige `manuals.playstation.net` hacia otro servidor, bloquea una lista de dom
 
 ## Cambios respecto a la V1
 
-| | V1 | V2.2 |
+| | V1 | V2 |
 | :--- | :--- | :--- |
 | Filtro | Lista de permitidos (`ALLOWED_SUFFIXES`) | Lista de bloqueados (`BLOCKED_SUFFIXES`) |
 | Dominio que no está en la lista | Se bloquea | Se permite |
@@ -99,3 +99,4 @@ Mientras la PS5 tenga el proxy activado, todo su tráfico depende de este script
 
 * Gemini
 * cdGRom83
+* Claude
