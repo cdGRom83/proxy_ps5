@@ -1,6 +1,6 @@
 # proxy_ps5 (v2)
-
-Proxy HTTP/HTTPS en Python puro (sin dependencias externas) para una **PS5** en red local. Redirige `manuals.playstation.net` hacia otro servidor, bloquea una lista de dominios de PlayStation y las descargas HTTP de archivos `.pup`, y deja pasar el resto del tráfico.
+Proxy HTTP/HTTPS local en Python para conectar en red local una **PlayStation 5 (firmware `14.00`–`14.42`)** al entorno de [BreadJS/elnino](https://github.com/BreadJS/elnino) cuando tu proveedor de internet (ISP) intercepta el DNS, impidiendo que el desvío  funcione desde la consola.
+Redirige `manuals.playstation.net` hacia otro servidor, bloquea una lista de dominios de PlayStation y las descargas HTTP de archivos `.pup`, y deja pasar el resto del tráfico.
 
 ## Cambios respecto a la V1
 
